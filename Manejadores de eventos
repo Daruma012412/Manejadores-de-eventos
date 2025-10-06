@@ -1,0 +1,46 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class TeclaC {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Captura Tecla 'C'");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(300, 200);
+        frame.setLocationRelativeTo(null);
+
+        // Crear lista
+        DefaultListModel<String> modelo = new DefaultListModel<>();
+        modelo.addElement("Elemento 1");
+        modelo.addElement("Elemento 2");
+        modelo.addElement("Elemento 3");
+
+        JList<String> lista = new JList<>(modelo);
+        lista.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        // Crear botón
+        JButton boton = new JButton("Botón");
+
+        // Key Binding para la tecla 'C'
+        lista.getInputMap(JComponent.WHEN_FOCUSED).put(KeyStroke.getKeyStroke('C'), "presionarC");
+        lista.getActionMap().put("presionarC", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int index = lista.getSelectedIndex();
+                if (index != -1) {
+                    String valor = modelo.getElementAt(index);
+                    System.out.println("Tecla 'C' presionada sobre: " + valor);
+                } else {
+                    System.out.println("Tecla 'C' presionada sin selección.");
+                }
+            }
+        });
+
+        // Layout básico
+        frame.setLayout(new BorderLayout());
+        frame.add(new JScrollPane(lista), BorderLayout.CENTER);
+        frame.add(boton, BorderLayout.SOUTH);
+
+        frame.setVisible(true);
+    }
+}
